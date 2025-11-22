@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>JavaScript Practice</title>
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+      }
+
+      input {
+        padding: 8px;
+        border: 1px solid black;
+      }
+
+      input.error {
+        border: 2px solid red;
+      }
+
+      .error-text {
+        color: red;
+        font-size: 12px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 id="title">JavaScript Practice</h2>
+
+    <button onclick="logById()">log by id using getElementId</button>
+    <button onclick="logByQuery()">log by id using querySelector</button>
+    <button onclick="logByClass()">log by class</button>
+    <button onclick="logByElement()">log by element</button>
+    <button onclick="logTitle()">log title</button>
+
+    <br /><br />
+
+    <button onclick="turnOff()">off</button>
+
+    <br /><br />
+
+    <form id="myForm">
+      <input type="text" id="inputField" placeholder="Type something" />
+      <div class="error-text" id="errorMsg">This field is required</div>
+      <br /><br />
+      <button type="submit">Submit</button>
+    </form>
+
+    <p class="sample">Sample paragraph</p>
+
+    <script>
+      function logById() {
+        console.log(document.getElementById("title"));
+      }
+
+      function logByQuery() {
+        console.log(document.querySelector("#title"));
+      }
+
+      function logByClass() {
+        console.log(document.getElementsByClassName("sample"));
+      }
+
+      function logByElement() {
+        console.log(document.getElementsByTagName("p"));
+      }
+
+      function logTitle() {
+        console.log(document.title);
+      }
+
+      function turnOff() {
+        document.body.style.display = "none";
+      }
+
+      const form = document.getElementById("myForm");
+      const input = document.getElementById("inputField");
+      const error = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (input.value.trim() === "") {
+          input.classList.add("error");
+          error.style.display = "block";
+        } else {
+          input.classList.remove("error");
+          error.style.display = "none";
+          alert("Submitted!");
+          input.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>
